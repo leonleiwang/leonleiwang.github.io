@@ -3,13 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Selected projects by Lei Wang: ShopMind AI, ContactFlow AI, recruiter-na-codexharness, and codexharness-im.">
+  <meta name="description" content="Enterprise AI systems, open-source tools and experiments in model training and creative automation.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Projects · Lei Wang">
-  <meta property="og:description" content="Selected projects by Lei Wang: ShopMind AI, ContactFlow AI, recruiter-na-codexharness, and codexharness-im.">
+  <meta property="og:description" content="Enterprise AI systems, open-source tools and experiments in model training and creative automation.">
   <title>Projects · Lei Wang</title>
   <link rel="alternate" hreflang="zh-CN" href="zh/projects.html">
   <link rel="stylesheet" href="assets/site.css?v=viewport-edges">
+  <link rel="stylesheet" href="assets/projects.css">
+  <script defer src="assets/portraits.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,49 +29,141 @@
     </nav>
   </header>
   <main class="content" id="main" tabindex="-1">
-    <p class="eyebrow">Selected work</p>
+      <p class="eyebrow">Selected work</p>
     <h1>Things I’ve been building.</h1>
-    <p class="lead">Feel free to try my projects, give them a star &amp; connect with me!</p>
+      <p class="lead">Enterprise AI systems, open-source tools and experiments in model training and creative automation.</p>
+      <section class="work-group"><h2>Enterprise systems</h2>
+    <ol class="entries">
+      <li class="entry"><span class="entry-number" aria-hidden="true">01</span>
+        <div><div class="case-title"><h3>PulseHR Agent · Enterprise HR agent</h3><span class="status">INTERNAL</span></div>
+      <p class="entry-description">I designed and built an HR agent that connects policy retrieval with employee services. It interprets what employees need, checks the relevant policy and guides them to the right person or workflow.</p>
+      <p class="tags">Agent architecture · RAG · Qdrant · Evaluation</p>
+      <details class="case-notes"><summary>Engineering details</summary><dl>
+      <dt>From a question to a task</dt><dd>“How do I take leave?” could mean checking a policy or finding the form. I designed the assistant to distinguish those requests and ask for context when the next step is unclear.</dd>
+      <dt>Retrieval and answer quality</dt><dd>I indexed short policy passages for precise retrieval, then brought the surrounding section back into context so the model could check conditions and exceptions.</dd>
+      <dt>Deployment and integration</dt><dd>I integrated PulseHR with DingTalk. The same retrieval and task logic could support Feishu, WeCom or a standalone desktop app through separate adapters.</dd>
+      <dt>Evaluation</dt><dd>I use traces to separate cases where retrieval missed the right source from cases where the model misread it. That distinction tells me whether to revise the index or the answer logic.</dd>
+      <dt>A question I keep exploring</dt><dd>When is the evidence strong enough to answer, and when should the assistant ask a follow-up or involve HR?</dd></dl></details></div></li>
+      <li class="entry"><span class="entry-number" aria-hidden="true">02</span>
+        <div><div class="case-title"><h3>Recruiter-Na · AI recruiting agent</h3><span class="status">INTERNAL</span></div>
+      <p class="entry-description">I built a recruiting agent that helps hiring managers turn a conversation into a job description, review résumé evidence and follow the progress of a hiring request.</p>
+      <p class="tags">Python · Agent workflows · Tool calling · Evidence grounding</p>
+      <details class="case-notes"><summary>Engineering details</summary><dl>
+      <dt>Keeping a conversation on track</dt><dd>A manager may pause a request, return later or ask about a different opening. I tied each conversation to the relevant request and checked access before showing its progress.</dd>
+      <dt>Making a screening result reviewable</dt><dd>I separated the model’s job of finding résumé evidence from the rules that apply hiring criteria. A reviewer can trace a match back to the candidate’s own words.</dd>
+      <dt>A question I keep exploring</dt><dd>How should an agent distinguish a missing qualification from a qualification the résumé simply doesn’t mention?</dd></dl></details></div></li>
+      <li class="entry"><span class="entry-number" aria-hidden="true">03</span>
+        <div><div class="case-title"><h3>Huoshui · Internal talent marketplace</h3><span class="status">INTERNAL</span></div>
+      <p class="entry-description">I built an internal talent marketplace and integrated an AI agent that scores the fit between employees and roles. It recommends opportunities to employees and helps talent teams discover potential candidates for open roles.</p>
+      <p class="tags">AI matching · React · TypeScript · FastAPI · PostgreSQL</p>
+      <details class="case-notes"><summary>Engineering details</summary><dl>
+      <dt>Two-way recommendations</dt><dd>The score belongs to a specific employee–role pair. An employee can compare opportunities, and a talent manager can start with a vacancy and review people whose experience fits its requirements.</dd>
+      <dt>Connecting two views of the same process</dt><dd>I worked across the employee portal, recruiter workspace and backend APIs. Employees see their own applications, while recruiters can compare a role with potential candidates.</dd>
+      <dt>Keeping application status accurate</dt><dd>Saving interest and submitting an application are separate events. I kept them distinct and used the recruiting system’s confirmation to determine what the employee sees.</dd>
+      <dt>A design question</dt><dd>If the recruiting system takes time to respond, what can the interface confidently tell the applicant?</dd></dl></details></div></li>
+      <li class="entry"><span class="entry-number" aria-hidden="true">04</span>
+        <div><div class="case-title"><h3>Medical foundation model for diagnostic assistance</h3><span class="status">PLANNED</span></div>
+      <p class="entry-description">The planned scope of my current role also includes training and optimizing a medical foundation model for diagnostic assistance. The work covers domain-specific fine-tuning, further post-training and the development of AI applications built on the model.</p>
+      <p class="entry-description">My forward-deployed engineering (FDE) work will involve deploying the model and its applications at client sites that provide AI-assisted diagnostic services for healthcare providers designated under the medical insurance program. I’ll troubleshoot issues that arise in day-to-day use and adapt and optimize the applications for each client’s workflows.</p>
+      <p class="tags medical-tags">Foundation models · Fine-tuning · Post-training · AI applications · FDE</p>
+      <details class="case-notes"><summary>Planned responsibilities</summary><dl>
+      <dt>Model training and optimization</dt><dd>Contribute to training the foundation model, fine-tuning it for diagnostic assistance tasks and refining its performance through successive rounds of post-training and evaluation.</dd>
+      <dt>Application development and forward-deployed engineering (FDE)</dt><dd>Configure model inference services in the client’s environment and integrate them with existing systems. Reproduce issues reported by users, adjust model settings and application logic, and verify the fixes in the workflows where the issues occurred.</dd></dl></details></div></li>
+      </ol>
+      </section>
+      <section class="work-group"><h2>Open source</h2><p>Feel free to try my projects, give them a star &amp; connect with me!</p>
     <ol class="entries">
       <li class="entry">
-        <span class="entry-number" aria-hidden="true">01</span>
+        <span class="entry-number" aria-hidden="true">05</span>
         <div>
-          <h2><a href="https://github.com/leonleiwang/ShopMind-AI">ShopMind AI <span aria-hidden="true">↗</span></a></h2>
-          <p class="entry-description">A conversational commerce project that connects product discovery, orders, support, and agent evaluation in one application.</p>
-          <p class="tags">LangGraph · FastAPI · Next.js · RAG</p>
+          <h3><a target="_blank" rel="noopener noreferrer" href="https://github.com/leonleiwang/ShopMind-AI">ShopMind AI <span aria-hidden="true">↗</span></a></h3>
+      <p class="entry-description">A conversational commerce project that connects product discovery, orders, support, and agent evaluation in one application.</p>
+      <p class="tags">LangGraph · FastAPI · Next.js · RAG</p>
         </div>
       </li>
       <li class="entry">
-        <span class="entry-number" aria-hidden="true">02</span>
+        <span class="entry-number" aria-hidden="true">06</span>
         <div>
-          <h2><a href="https://github.com/leonleiwang/ContactFlow-AI">ContactFlow AI <span aria-hidden="true">↗</span></a></h2>
-          <p class="entry-description">A customer support prototype that combines ticket workflows, AI assistance, and retrieval with traceable sources. It includes fallback paths for when a model is unavailable.</p>
-          <p class="tags">Spring Boot · FastAPI · React · RAG</p>
+          <h3><a target="_blank" rel="noopener noreferrer" href="https://github.com/leonleiwang/ContactFlow-AI">ContactFlow AI <span aria-hidden="true">↗</span></a></h3>
+      <p class="entry-description">A customer support prototype that combines ticket workflows, AI assistance, and retrieval with traceable sources. It includes fallback paths for when a model is unavailable.</p>
+      <p class="tags">Spring Boot · FastAPI · React · RAG</p>
         </div>
       </li>
       <li class="entry">
-        <span class="entry-number" aria-hidden="true">03</span>
+        <span class="entry-number" aria-hidden="true">07</span>
         <div>
-          <h2><a href="https://github.com/leonleiwang/recruiter-na-codexharness">recruiter-na-codexharness <span aria-hidden="true">↗</span></a></h2>
-          <p class="entry-description">An open-source developer preview of a DingTalk recruiting assistant. It turns hiring requests into job descriptions and supports resume screening with traceable evidence.</p>
-          <p class="tags">Codex Harness · Python · DingTalk</p>
+          <h3><a target="_blank" rel="noopener noreferrer" href="https://github.com/leonleiwang/recruiter-na-codexharness">recruiter-na-codexharness <span aria-hidden="true">↗</span></a></h3>
+      <p class="entry-description">An open-source developer preview of a DingTalk recruiting assistant. It turns hiring requests into job descriptions and supports resume screening with traceable evidence.</p>
+      <p class="tags">Codex Harness · Python · DingTalk</p>
         </div>
       </li>
       <li class="entry">
-        <span class="entry-number" aria-hidden="true">04</span>
+        <span class="entry-number" aria-hidden="true">08</span>
         <div>
-          <h2><a href="https://github.com/leonleiwang/codexharness-im">codexharness-im <span aria-hidden="true">↗</span></a></h2>
-          <p class="entry-description">A reusable messaging bridge for Codex-based agents. It separates channel adapters, sessions, and progress updates from each project’s business logic.</p>
-          <p class="tags">JavaScript · Agent Runtime · IM Adapters</p>
+          <h3><a target="_blank" rel="noopener noreferrer" href="https://github.com/leonleiwang/codexharness-im">codexharness-im <span aria-hidden="true">↗</span></a></h3>
+      <p class="entry-description">A reusable messaging bridge for Codex-based agents. It separates channel adapters, sessions, and progress updates from each project’s business logic.</p>
+      <p class="tags">JavaScript · Agent Runtime · IM Adapters</p>
         </div>
       </li>
-    </ol>
+      </ol>
+      </section>
+      <section class="work-group lab"><h2>Experiments</h2><ol class="entries">
+      <li class="entry"><span class="entry-number" aria-hidden="true">09</span>
+        <div><div class="case-title"><h3>Small language models · Deployment &amp; post-training</h3><span class="status">ONGOING</span></div>
+      <p class="entry-description">I’ve run compact Qwen models on Windows, macOS and Google Colab. My experiments cover private inference, data masking and fine-tuning under memory constraints.</p>
+      <p class="tags">Qwen · Quantization · SFT · LoRA · QLoRA</p>
+      <details class="case-notes"><summary>Experiment notes</summary><dl>
+      <dt>Choosing hardware</dt><dd>For local inference, I consider Apple silicon Macs and NVIDIA RTX workstations. For cloud workloads, options include NVIDIA L4 for inference and A100 for larger fine-tuning jobs.</dd>
+      <dt>Privacy and access</dt><dd>I look at which inputs need to stay on-device, which fields to mask before processing and what information could persist in prompts, logs or saved outputs.</dd>
+      <dt>Post-training</dt><dd>My experiments focus on supervised fine-tuning (SFT) and parameter-efficient methods such as LoRA and QLoRA. I’m interested in when training examples improve task consistency more than changes to prompts or retrieval.</dd></dl></details></div></li>
+      <li class="entry"><span class="entry-number" aria-hidden="true">10</span>
+        <div><div class="case-title"><h3>Creative automation · Video, photography &amp; design</h3><span class="status">PERSONAL</span></div>
+      <p class="entry-description">I built workflows that edit and publish short videos, process my photographs and generate custom avatars and posters for sale.</p>
+      <p class="tags">Workflow automation · Video editing · AI retouching · Generative design</p>
+      <details class="case-notes"><summary>Inside the workflows</summary><dl>
+      <dt>Pet videos</dt><dd>One workflow finds pet clips, selects and edits footage, adds a soundtrack and publishes the finished video automatically.</dd>
+      <dt>Photography</dt><dd>I use AI to automate post-production on photographs I take, working toward a consistent visual style across a series.</dd>
+      <dt>Custom artwork</dt><dd>I built a workflow that turns a brief and a choice of style into a set of avatar or poster designs, making it possible to offer personalized artwork in multiple styles.
+      <div class="portraits">
+      <div class="portrait-label">Watercolor</div>
+      <div class="portrait-row">
+      <button type="button" aria-haspopup="dialog"><img data-src="assets/portraits/watercolor-01.webp" data-title="Campus jacarandas" alt="Watercolor · Campus jacarandas"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="assets/portraits/watercolor-02.webp" data-title="Fireworks over the bridge" alt="Watercolor · Fireworks over the bridge"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="assets/portraits/watercolor-03.webp" data-title="Sydney Harbour Bridge at night" alt="Watercolor · Sydney Harbour Bridge at night"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="assets/portraits/watercolor-04.webp" data-title="Ocean waves" alt="Watercolor · Ocean waves"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="assets/portraits/watercolor-05.webp" data-title="CityCat ferry" alt="Watercolor · CityCat ferry"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="assets/portraits/watercolor-06.webp" data-title="Alpine stream" alt="Watercolor · Alpine stream"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="assets/portraits/watercolor-07.webp" data-title="Bicycles under jacarandas" alt="Watercolor · Bicycles under jacarandas"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="assets/portraits/watercolor-08.webp" data-title="Mountain marina" alt="Watercolor · Mountain marina"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="assets/portraits/watercolor-09.webp" data-title="Sunset in the mountains" alt="Watercolor · Sunset in the mountains"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="assets/portraits/watercolor-10.webp" data-title="Lakeside lights" alt="Watercolor · Lakeside lights"></button></div>
+      <div class="portrait-label">Crayon &amp; colored pencil</div>
+      <div class="portrait-row">
+      <button type="button" aria-haspopup="dialog"><img data-src="assets/portraits/crayon-01.webp" data-title="Twilight at sea" alt="Crayon &amp; colored pencil · Twilight at sea"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="assets/portraits/crayon-02.webp" data-title="Beach through a window" alt="Crayon &amp; colored pencil · Beach through a window"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="assets/portraits/crayon-03.webp" data-title="Sunset sky" alt="Crayon &amp; colored pencil · Sunset sky"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="assets/portraits/crayon-04.webp" data-title="Two golden stars" alt="Crayon &amp; colored pencil · Two golden stars"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="assets/portraits/crayon-05.webp" data-title="Blue hour" alt="Crayon &amp; colored pencil · Blue hour"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="assets/portraits/crayon-06.webp" data-title="Silver clouds" alt="Crayon &amp; colored pencil · Silver clouds"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="assets/portraits/crayon-07.webp" data-title="Sydney waterfront" alt="Crayon &amp; colored pencil · Sydney waterfront"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="assets/portraits/crayon-08.webp" data-title="Park at dusk" alt="Crayon &amp; colored pencil · Park at dusk"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="assets/portraits/crayon-09.webp" data-title="Boats on the lake" alt="Crayon &amp; colored pencil · Boats on the lake"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="assets/portraits/crayon-10.webp" data-title="Sydney Opera House" alt="Crayon &amp; colored pencil · Sydney Opera House"></button></div></div></dd></dl></details></div></li>
+      <li class="entry"><span class="entry-number" aria-hidden="true">11</span>
+ <div><div class="case-title"><h3>Last one standing? Cue “<em>Yu Ai (Rain Love)</em>”</h3><span class="status">PERSONAL</span></div>
+      <p class="entry-description">I built a desktop app that plays “<em>Yu Ai (Rain Love)</em>” the moment all my teammates are out and I’m the only one left alive.</p>
+      <p class="tags">Computer vision · UI recognition · AI desktop automation</p>
+      <details class="case-notes"><summary>How it works</summary><dl>
+      <dt>Game detection</dt><dd>The app uses computer vision to identify the PC game I’m playing and read the team status icons on screen. When I’m the last one standing, AI desktop automation starts the music.</dd>
+      <dt>Supported PC games</dt><dd>CS:GO, Apex Legends, Delta Force, VALORANT, Dota 2 and HELLDIVERS.</dd></dl></details></div></li>
+      </ol>
+      </section>
     <a class="content-link" href="https://github.com/leonleiwang?tab=repositories">More on GitHub <span aria-hidden="true">↗</span></a>
   </main>
   <footer class="site-footer">
     <span>© 2026 Lei Wang</span>
     <span class="motto" lang="la">Scientia ac Labore</span>
   </footer>
+  <dialog id="portrait-view" aria-label="Portraits"><button class="dismiss" aria-label="Close">×</button><img alt=""><footer><button class="prev" aria-label="Previous">←</button><output aria-live="polite"></output><button class="next" aria-label="Next">→</button></footer></dialog>
 </body>
 </html>
-

@@ -1,0 +1,45 @@
+.work-group { margin-top: 48px; }
+.work-group > h2 { margin: 0; font: 400 29px/1.25 Georgia, "Songti SC", serif; letter-spacing: -.025em; }
+.work-group .entries { margin: 16px 0 0; }
+.work-group .entry { padding-block: 24px; }
+.work-group .entry h3 { margin: 0 0 8px; font-size: 19px; font-weight: 600; overflow-wrap: anywhere; }
+.entry h3 a, .case-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.entry h3 a:hover, .entry h3 a span, .lab .status { color: var(--accent); }
+.status { flex: none; color: var(--muted); font: 10px/1.6 var(--mono); letter-spacing: .1em; }
+.content .work-group > p { margin: 10px 0 0; font-size: 14px; }
+.case-notes { margin-top: 9px; }
+.case-notes summary { display: flex; align-items: center; gap: 8px; width: fit-content; padding: 7px 0; color: var(--accent); font-size: 14px; cursor: pointer; list-style: none; }
+.case-notes summary::-webkit-details-marker { display: none; }
+.case-notes summary::before { content: "+"; font: 16px var(--mono); }
+.case-notes[open] summary::before { content: "−"; }
+.case-notes summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.case-notes dl { margin: 13px 0 4px; padding-left: 19px; border-left: 2px solid var(--wire); max-width: 64ch; font-size: 14px; line-height: 1.7; }
+.case-notes dt { font-weight: 600; }
+.case-notes dd { margin: 3px 0 14px; color: var(--body); }
+.case-notes dd:last-child { margin-bottom: 0; }
+@media (max-width: 600px) {
+  .work-group { margin-top: 36px; }
+  .work-group > h2 { font-size: 25px; }
+  .case-title { flex-direction: column; gap: 0; margin-bottom: 8px; }
+  .case-title .status { order: -1; margin-bottom: 4px; }
+  .case-title h3 { margin-bottom: 0 !important; }
+  .case-notes dl { padding-left: 13px; }
+}
+.content p.medical-tags { max-width: none; }
+.portraits {container-type:inline-size;margin-top:9px;border-inline-start:1px solid var(--wire);padding-inline-start:clamp(9px,2vw,17px)}
+.portraits .portrait-label:first-child {margin-top:0}
+.portrait-label {font:12px/1.5 var(--mono);color:var(--muted);margin:12px 0 6px}
+.portrait-row {display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+@container (max-width:485px){.portrait-row{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.portrait-row button,#portrait-view button {background:none;border:0;padding:0;color:var(--accent);cursor:pointer}
+.portrait-row button {cursor:zoom-in;border-radius:5px}
+.portrait-row button:is(:hover,:focus-visible),#portrait-view button:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.portrait-row img {display:block;width:100%;aspect-ratio:1;border-radius:inherit}
+#portrait-view {margin:auto;padding:10px 10px 2px;border:none;border-radius:10px;background:var(--paper);color:var(--ink);width:min(660px,92vw,calc(100dvh - 70px));max-width:96vw;max-height:98dvh}
+#portrait-view::backdrop {background:rgb(21 36 43 / .72)}
+#portrait-view img {display:block;width:100%;border-radius:5px;aspect-ratio:1;touch-action:pan-y pinch-zoom}
+#portrait-view footer {display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:4px}
+#portrait-view button {font-size:20px;min-width:40px;height:42px}
+#portrait-view output {font-size:13px;text-align:center;line-height:1.3;flex:1}
+#portrait-view .dismiss {position:absolute;right:16px;top:16px;background:var(--paper);border-radius:50%;height:40px}
+html:has(#portrait-view[open]) {overflow:hidden}

@@ -3,13 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="王磊的四个公开工程项目：ShopMind AI、ContactFlow AI、recruiter-na-codexharness 与 codexharness-im。">
+  <meta name="description" content="从企业智能体和开源工具，到模型训练与创意工作流自动化。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="项目 · 王磊">
-  <meta property="og:description" content="王磊的四个公开工程项目：ShopMind AI、ContactFlow AI、recruiter-na-codexharness 与 codexharness-im。">
+  <meta property="og:description" content="从企业智能体和开源工具，到模型训练与创意工作流自动化。">
   <title>项目 · 王磊</title>
   <link rel="alternate" hreflang="en" href="../projects.html">
   <link rel="stylesheet" href="../assets/site.css?v=viewport-edges">
+  <link rel="stylesheet" href="../assets/projects.css">
+  <script defer src="../assets/portraits.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -27,49 +29,141 @@
     </nav>
   </header>
   <main class="content" id="main" tabindex="-1">
-    <p class="eyebrow">精选实践</p>
+      <p class="eyebrow">精选实践</p>
     <h1>最近做过的项目。</h1>
-    <p class="lead">欢迎试用我的项目、点亮星星，也欢迎与我联系！</p>
+      <p class="lead">从企业智能体和开源工具，到模型训练与创意工作流自动化。</p>
+      <section class="work-group"><h2>企业系统</h2>
+    <ol class="entries">
+      <li class="entry"><span class="entry-number" aria-hidden="true">01</span>
+        <div><div class="case-title"><h3>PulseHR Agent · 企业人事智能体</h3><span class="status">内部项目</span></div>
+      <p class="entry-description">我设计并开发了企业人事智能体，把制度检索和员工服务接在一起。它能理解员工想办什么事，查找适用条款，再引导员工联系负责人或进入办事流程。</p>
+      <p class="tags">Agent architecture · RAG · Qdrant · Evaluation</p>
+      <details class="case-notes"><summary>工程细节</summary><dl>
+      <dt>从一句话判断办事意图</dt><dd>同样一句“怎么请假”，有人想了解规定，有人想找到申请入口。我把这两类需求分开处理，信息不足时先追问。</dd>
+      <dt>知识库与检索架构</dt><dd>我将制度拆成短段落做向量检索，再取回命中段落所在的完整章节，让模型能同时看到适用条件和例外条款。</dd>
+      <dt>部署与集成</dt><dd>我已将 PulseHR 接入钉钉。通过适配不同的消息和身份接口，同一套检索与任务逻辑还可以用于飞书、企业微信或独立桌面应用。</dd>
+      <dt>评测与迭代</dt><dd>我通过调用记录区分两类错误：检索漏掉了相关条款，或模型读错了已找到的内容。这决定了下一步该调索引还是改回答逻辑。</dd>
+      <dt>我在探索的问题</dt><dd>证据充分到什么程度，助手才应该直接回答？何时更适合追问或请人事同事介入？</dd></dl></details></div></li>
+      <li class="entry"><span class="entry-number" aria-hidden="true">02</span>
+        <div><div class="case-title"><h3>招聘娜 · AI 招聘智能体</h3><span class="status">内部项目</span></div>
+      <p class="entry-description">我把招聘流程接入钉钉对话。用人经理可以逐步补充需求、生成职位描述、核对简历依据，并随时回来查看招聘进展。</p>
+      <p class="tags">Python · Agent workflows · Tool calling · Evidence grounding</p>
+      <details class="case-notes"><summary>工程细节</summary><dl>
+      <dt>让多轮任务接得上</dt><dd>用人经理可能隔天再补充条件，也可能同时跟进多个岗位。我将对话关联到具体的招聘需求，在查询进展前核对访问权限。</dd>
+      <dt>让筛选结果可复核</dt><dd>我将简历证据提取和岗位规则判断拆开。模型负责定位与要求相关的经历，规则负责判断条件是否满足，复核时可以回到简历原文。</dd>
+      <dt>我在探索的问题</dt><dd>“候选人不具备这项能力”和“简历中没有提到这项能力”，智能体该如何区分？</dd></dl></details></div></li>
+      <li class="entry"><span class="entry-number" aria-hidden="true">03</span>
+        <div><div class="case-title"><h3>活水 · 内部人才流动平台</h3><span class="status">内部项目</span></div>
+      <p class="entry-description">我开发了内部人才流动平台，并接入 AI 智能体，为员工与岗位的匹配度评分。它既能向员工推荐适合的内部机会，也能帮助人才管理团队从岗位出发，发现有潜力的内部人选。</p>
+      <p class="tags">AI matching · React · TypeScript · FastAPI · PostgreSQL</p>
+      <details class="case-notes"><summary>工程细节</summary><dl>
+      <dt>双向推荐</dt><dd>匹配分针对具体的员工和岗位组合。同一名员工面对不同岗位会有不同的匹配度，人才团队也可以选定一个岗位，查看哪些员工的经历与需求相符。</dd>
+      <dt>从员工端到招聘端</dt><dd>我负责的工作覆盖员工门户、招聘管理界面和后端接口。员工查看自己的申请，招聘团队则从岗位出发，对照要求了解候选人的经历。</dd>
+      <dt>让投递状态与实际进度一致</dt><dd>我将“表达意向”和“正式投递”分开记录。只有收到招聘系统的确认，员工端才会显示投递成功。</dd>
+      <dt>一个产品设计问题</dt><dd>当外部系统迟迟没有返回结果时，页面能向申请人确认哪些信息？</dd></dl></details></div></li>
+      <li class="entry"><span class="entry-number" aria-hidden="true">04</span>
+        <div><div class="case-title"><h3>医疗垂直领域辅助诊断大模型</h3><span class="status">计划参与</span></div>
+      <p class="entry-description">我当前岗位的计划工作还包括参与医疗垂直领域辅助诊断大模型的研发，涵盖基础模型训练与持续优化、面向辅助诊断任务的专项微调和后训练，以及基于该模型的 AI 应用开发。</p>
+      <p class="entry-description">现场工程（FDE）方面，我将前往为医保定点医疗机构提供大模型辅助诊断服务的甲方现场，部署模型及配套 AI 应用，排查并解决实际使用中遇到的问题，结合业务流程持续适配和优化。</p>
+      <p class="tags medical-tags">Foundation models · Fine-tuning · Post-training · AI applications · FDE</p>
+      <details class="case-notes"><summary>计划工作内容</summary><dl>
+      <dt>基础模型训练与优化</dt><dd>参与基础模型训练，针对辅助诊断任务开展模型微调，结合多轮后训练与评测结果持续改进模型表现。</dd>
+      <dt>专用应用开发与现场工程（FDE）</dt><dd>在甲方环境中配置模型推理服务，对接现有业务系统。针对用户反馈复现问题，调整模型参数和应用逻辑，再回到实际业务场景中验证改进效果。</dd></dl></details></div></li>
+      </ol>
+      </section>
+      <section class="work-group"><h2>开源项目</h2><p>欢迎试用我的项目、点亮星星，也欢迎与我联系！</p>
     <ol class="entries">
       <li class="entry">
-        <span class="entry-number" aria-hidden="true">01</span>
+        <span class="entry-number" aria-hidden="true">05</span>
         <div>
-          <h2><a href="https://github.com/leonleiwang/ShopMind-AI">ShopMind AI <span aria-hidden="true">↗</span></a></h2>
-          <p class="entry-description">一个对话式电商项目，把商品发现、订单、客服与 Agent 评测连接在同一个应用里。</p>
-          <p class="tags">LangGraph · FastAPI · Next.js · RAG</p>
+          <h3><a target="_blank" rel="noopener noreferrer" href="https://github.com/leonleiwang/ShopMind-AI">ShopMind AI <span aria-hidden="true">↗</span></a></h3>
+      <p class="entry-description">一个对话式电商项目，把商品发现、订单、客服与 Agent 评测连接在同一个应用里。</p>
+      <p class="tags">LangGraph · FastAPI · Next.js · RAG</p>
         </div>
       </li>
       <li class="entry">
-        <span class="entry-number" aria-hidden="true">02</span>
+        <span class="entry-number" aria-hidden="true">06</span>
         <div>
-          <h2><a href="https://github.com/leonleiwang/ContactFlow-AI">ContactFlow AI <span aria-hidden="true">↗</span></a></h2>
-          <p class="entry-description">一个企业客服辅助原型，将工单流程、AI 建议和可追溯的检索结果结合起来。模型不可用时，工单流程有相应的降级路径。</p>
-          <p class="tags">Spring Boot · FastAPI · React · RAG</p>
+          <h3><a target="_blank" rel="noopener noreferrer" href="https://github.com/leonleiwang/ContactFlow-AI">ContactFlow AI <span aria-hidden="true">↗</span></a></h3>
+      <p class="entry-description">一个企业客服辅助原型，将工单流程、AI 建议和可追溯的检索结果结合起来。模型不可用时，工单流程有相应的降级路径。</p>
+      <p class="tags">Spring Boot · FastAPI · React · RAG</p>
         </div>
       </li>
       <li class="entry">
-        <span class="entry-number" aria-hidden="true">03</span>
+        <span class="entry-number" aria-hidden="true">07</span>
         <div>
-          <h2><a href="https://github.com/leonleiwang/recruiter-na-codexharness">recruiter-na-codexharness <span aria-hidden="true">↗</span></a></h2>
-          <p class="entry-description">一个钉钉招聘助手的开源开发者预览，可将用人需求整理为职位描述，并在简历筛选中给出可追溯的判断依据。</p>
-          <p class="tags">Codex Harness · Python · 钉钉</p>
+          <h3><a target="_blank" rel="noopener noreferrer" href="https://github.com/leonleiwang/recruiter-na-codexharness">recruiter-na-codexharness <span aria-hidden="true">↗</span></a></h3>
+      <p class="entry-description">一个钉钉招聘助手的开源开发者预览，可将用人需求整理为职位描述，并在简历筛选中给出可追溯的判断依据。</p>
+      <p class="tags">Codex Harness · Python · 钉钉</p>
         </div>
       </li>
       <li class="entry">
-        <span class="entry-number" aria-hidden="true">04</span>
+        <span class="entry-number" aria-hidden="true">08</span>
         <div>
-          <h2><a href="https://github.com/leonleiwang/codexharness-im">codexharness-im <span aria-hidden="true">↗</span></a></h2>
-          <p class="entry-description">面向 Codex Agent 的可复用消息桥接层，将渠道适配、会话与进度更新从具体业务逻辑中拆分出来。</p>
-          <p class="tags">JavaScript · Agent Runtime · IM Adapters</p>
+          <h3><a target="_blank" rel="noopener noreferrer" href="https://github.com/leonleiwang/codexharness-im">codexharness-im <span aria-hidden="true">↗</span></a></h3>
+      <p class="entry-description">面向 Codex Agent 的可复用消息桥接层，将渠道适配、会话与进度更新从具体业务逻辑中拆分出来。</p>
+      <p class="tags">JavaScript · Agent Runtime · IM Adapters</p>
         </div>
       </li>
-    </ol>
+      </ol>
+      </section>
+      <section class="work-group lab"><h2>个人实验</h2><ol class="entries">
+      <li class="entry"><span class="entry-number" aria-hidden="true">09</span>
+        <div><div class="case-title"><h3>小模型部署与后训练</h3><span class="status">进行中</span></div>
+      <p class="entry-description">我在 Windows、macOS 和 Google Colab 上部署和运行过 Qwen 小模型，探索受限显存下的推理与微调，以及敏感数据的脱敏和本地处理。</p>
+      <p class="tags">Qwen · Quantization · SFT · LoRA · QLoRA</p>
+      <details class="case-notes"><summary>实验笔记</summary><dl>
+      <dt>硬件选型</dt><dd>本地推理可选 Apple 芯片的 Mac 或配备 NVIDIA RTX 显卡的工作站。云端可考虑用 NVIDIA L4 做推理，用 A100 处理显存需求更高的微调任务。</dd>
+      <dt>隐私与保密</dt><dd>我会先判断哪些输入必须留在本机、哪些字段需要先脱敏，再检查提示词、日志和保存的输出中是否残留敏感信息。</dd>
+      <dt>后训练方法</dt><dd>我关注监督微调（SFT）和 LoRA、QLoRA 等参数高效微调方法，也在探索哪些任务值得准备训练样本，哪些更适合调整提示词或检索策略。</dd></dl></details></div></li>
+      <li class="entry"><span class="entry-number" aria-hidden="true">10</span>
+        <div><div class="case-title"><h3>创意工作流自动化 · 视频、摄影与设计</h3><span class="status">个人项目</span></div>
+      <p class="entry-description">我搭建了多套自动化工作流，涵盖短视频剪辑与发布、个人摄影作品的 AI 后期，以及面向销售的定制头像和海报生成。</p>
+      <p class="tags">Workflow automation · Video editing · AI retouching · Generative design</p>
+      <details class="case-notes"><summary>工作流细节</summary><dl>
+      <dt>宠物短视频</dt><dd>从寻找有趣的宠物素材、挑选片段，到剪辑、配乐和发布成片，整条流程都可以自动运行。</dd>
+      <dt>摄影后期</dt><dd>我用 AI 自动处理自己拍摄的照片，尤其关注同一组作品在后期处理后能否保持一致的视觉风格。</dd>
+      <dt>定制设计</dt><dd>工作流根据定制需求和风格选择，自动设计并生成多种版本的头像或海报，支持面向不同客户提供可出售的个性化作品。
+      <div class="portraits">
+      <div class="portrait-label">水彩手绘</div>
+      <div class="portrait-row">
+      <button type="button" aria-haspopup="dialog"><img data-src="../assets/portraits/watercolor-01.webp" data-title="校园蓝花楹" alt="水彩手绘 · 校园蓝花楹"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="../assets/portraits/watercolor-02.webp" data-title="桥上烟花" alt="水彩手绘 · 桥上烟花"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="../assets/portraits/watercolor-03.webp" data-title="悉尼海港大桥夜景" alt="水彩手绘 · 悉尼海港大桥夜景"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="../assets/portraits/watercolor-04.webp" data-title="海岸浪花" alt="水彩手绘 · 海岸浪花"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="../assets/portraits/watercolor-05.webp" data-title="桥下的渡轮" alt="水彩手绘 · 桥下的渡轮"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="../assets/portraits/watercolor-06.webp" data-title="雪山溪流" alt="水彩手绘 · 雪山溪流"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="../assets/portraits/watercolor-07.webp" data-title="蓝花楹下的单车" alt="水彩手绘 · 蓝花楹下的单车"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="../assets/portraits/watercolor-08.webp" data-title="山湖码头" alt="水彩手绘 · 山湖码头"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="../assets/portraits/watercolor-09.webp" data-title="群山晚霞" alt="水彩手绘 · 群山晚霞"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="../assets/portraits/watercolor-10.webp" data-title="湖畔灯火" alt="水彩手绘 · 湖畔灯火"></button></div>
+      <div class="portrait-label">蜡笔彩铅</div>
+      <div class="portrait-row">
+      <button type="button" aria-haspopup="dialog"><img data-src="../assets/portraits/crayon-01.webp" data-title="海上暮色" alt="蜡笔彩铅 · 海上暮色"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="../assets/portraits/crayon-02.webp" data-title="窗外的海滩" alt="蜡笔彩铅 · 窗外的海滩"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="../assets/portraits/crayon-03.webp" data-title="橙蓝晚霞" alt="蜡笔彩铅 · 橙蓝晚霞"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="../assets/portraits/crayon-04.webp" data-title="两颗金星" alt="蜡笔彩铅 · 两颗金星"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="../assets/portraits/crayon-05.webp" data-title="蓝调时刻" alt="蜡笔彩铅 · 蓝调时刻"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="../assets/portraits/crayon-06.webp" data-title="银色云层" alt="蜡笔彩铅 · 银色云层"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="../assets/portraits/crayon-07.webp" data-title="悉尼海滨" alt="蜡笔彩铅 · 悉尼海滨"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="../assets/portraits/crayon-08.webp" data-title="暮色公园" alt="蜡笔彩铅 · 暮色公园"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="../assets/portraits/crayon-09.webp" data-title="湖上小船" alt="蜡笔彩铅 · 湖上小船"></button>
+      <button type="button" aria-haspopup="dialog"><img data-src="../assets/portraits/crayon-10.webp" data-title="悉尼歌剧院" alt="蜡笔彩铅 · 悉尼歌剧院"></button></div></div></dd></dl></details></div></li>
+      <li class="entry"><span class="entry-number" aria-hidden="true">11</span>
+ <div><div class="case-title"><h3>只剩我一个，自动播放《雨爱》</h3><span class="status">个人项目</span></div>
+      <p class="entry-description">我做了个桌面小工具。每当队友全部阵亡、只剩我一人存活时，《雨爱》就会自动响起。</p>
+      <p class="tags">Computer vision · UI recognition · AI desktop automation</p>
+      <details class="case-notes"><summary>工作原理</summary><dl>
+      <dt>画面识别</dt><dd>工具用计算机视觉识别正在进行的游戏，再读取画面里的队友状态图标。确认全队只剩我存活后，AI 就会控制桌面播放器，播放《雨爱》。</dd>
+      <dt>支持的 PC 游戏</dt><dd>CS:GO、Apex Legends、三角洲行动、无畏契约（VALORANT）、Dota 2 和绝地潜兵。</dd></dl></details></div></li>
+      </ol>
+      </section>
     <a class="content-link" href="https://github.com/leonleiwang?tab=repositories">在 GitHub 查看更多 <span aria-hidden="true">↗</span></a>
   </main>
   <footer class="site-footer">
     <span>© 2026 王磊</span>
     <span class="motto" lang="la">Scientia ac Labore</span>
   </footer>
+  <dialog id="portrait-view" aria-label="头像相册"><button class="dismiss" aria-label="关闭">×</button><img alt=""><footer><button class="prev" aria-label="上一张">←</button><output aria-live="polite"></output><button class="next" aria-label="下一张">→</button></footer></dialog>
 </body>
 </html>
-
